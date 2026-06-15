@@ -1,0 +1,90 @@
+Interface Notificacao
+
+package sistemanotificacoes;
+
+public interface Notificacao {
+    void enviar(String mensagem);
+}
+
+Classe NotificacaoEmail
+
+package sistemanotificacoes;
+
+public class NotificacaoEmail implements Notificacao {
+    @Override
+    public void enviar(String mensagem) {
+        System.out.println("Enviando e-mail: " + mensagem);
+    }
+}
+
+Classe NotificacaoSms
+
+package sistemanotificacoes;
+
+public class NotificacaoSms implements Notificacao {
+    @Override
+    public void enviar(String mensagem) {
+        System.out.println("Enviando SMS: " + mensagem);
+    }
+}
+
+Classe NotificacaoWhatsApp
+
+package sistemanotificacoes;
+
+public class NotificacaoWhatsApp implements Notificacao {
+    @Override
+    public void enviar(String mensagem) {
+        System.out.println("Enviando WhatsApp: " + mensagem);
+    }
+}
+
+Classe ServicoNotificacao
+
+package sistemanotificacoes;
+
+public class ServicoNotificacao {
+    public void notificarCliente(Notificacao notificacao, String mensagem) {
+        notificacao.enviar(mensagem);
+    }
+}
+
+Classe Main
+
+package sistemanotificacoes;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Notificacao> notificacoes = new ArrayList<>();
+        notificacoes.add(new NotificacaoEmail());
+        notificacoes.add(new NotificacaoSms());
+        notificacoes.add(new NotificacaoWhatsApp());
+
+        ServicoNotificacao servico = new ServicoNotificacao();
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Escolha o tipo de notificacao:");
+        System.out.println("1 - E-mail");
+        System.out.println("2 - SMS");
+        System.out.println("3 - WhatsApp");
+        System.out.print("Opcao: ");
+        int opcao = scanner.nextInt();
+        scanner.nextLine();
+
+        if (opcao < 1 || opcao > 3) {
+            System.out.println("Opcao invalida!");
+            return;
+        }
+
+        System.out.print("Digite a mensagem: ");
+        String mensagem = scanner.nextLine();
+
+        servico.notificarCliente(notificacoes.get(opcao - 1), mensagem);
+
+        scanner.close();
+    }
+}
